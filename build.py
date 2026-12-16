@@ -40,6 +40,11 @@ def inline(text: str) -> str:
 
     text = re.sub(r"`([^`]+)`", stash, text)
     text = html.escape(text)
+    text = re.sub(
+        r"!\[([^\]]*)\]\(([^)\s]+)\)",
+        r'<img src="\2" alt="\1" loading="lazy">',
+        text,
+    )
     text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)", r"<em>\1</em>", text)
@@ -137,7 +142,23 @@ def date_human(iso: str) -> str:
     return datetime.strptime(iso, "%Y-%m-%d").strftime("%-d %B %Y")
 
 
-def shell(title: str, description: str, body: str, *, prefix: str, canonical: str) -> str:
+def shell(
+    title: str,
+    description: str,
+    body: str,
+    *,
+    prefix: str,
+    canonical: str,
+    og_image: str | None = None,
+    og_type: str = "website",
+) -> str:
+    image = ""
+    if og_image:
+        esc = html.escape(og_image)
+        image = (
+            f'\n<meta property="og:image" content="{esc}">'
+            f'\n<meta name="twitter:image" content="{esc}">'
+        )
     return f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -146,18 +167,25 @@ def shell(title: str, description: str, body: str, *, prefix: str, canonical: st
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(description)}">
 <link rel="canonical" href="{html.escape(canonical)}">
+<meta property="og:site_name" content="{html.escape(TITLE)}">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(description)}">
+<meta property="og:url" content="{html.escape(canonical)}">
+<meta property="og:type" content="{og_type}">{image}
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="{html.escape(TITLE)}" href="{prefix}feed.xml">
+<link rel="icon" type="image/svg+xml" href="{prefix}img/mark.svg">
 <link rel="stylesheet" href="{prefix}style.css">
 </head>
 <body>
 <main>
 <header class="site">
-  <a class="brand" href="{prefix}index.html">{html.escape(TITLE)}</a>
+  <a class="brand" href="{prefix}index.html"><img class="mark" src="{prefix}img/mark.svg" alt="" width="30" height="30">{html.escape(TITLE)}</a>
   <nav><a href="{prefix}about.html">About</a><a href="{prefix}feed.xml">RSS</a></nav>
 </header>
 {body}
 <footer>
-<p>{html.escape(TITLE)} — {html.escape(TAGLINE)} <a href="mailto:{html.escape(CONFIG['email'])}">{html.escape(CONFIG['email'])}</a></p>
+<p>{html.escape(TITLE)} — {html.escape(TAGLINE)}</p>
 </footer>
 </main>
 </body>
@@ -211,10 +239,19 @@ def build() -> None:
     home_body = (
         f"<h1>{html.escape(TITLE)}</h1>\n"
         f'<p class="lede">{html.escape(TAGLINE)}</p>\n'
+        + (
+            f'<figure class="hero"><img src="{CONFIG["hero_image"]}" alt="{html.escape(CONFIG.get("hero_alt", ""))}">'
+            f'<figcaption>{html.escape(CONFIG.get("hero_credit", ""))}</figcaption></figure>\n'
+            if CONFIG.get("hero_image")
+            else ""
+        )
+        + f'<p class="intro">{html.escape(CONFIG.get("intro", ""))}</p>\n'
         f"{items}"
     )
+    og = f"{BASE}/{CONFIG['og_image']}" if CONFIG.get("og_image") else None
     (PUBLIC / "index.html").write_text(
-        shell(TITLE, DESC, home_body, prefix="", canonical=f"{BASE}/"), encoding="utf-8"
+        shell(TITLE, DESC, home_body, prefix="", canonical=f"{BASE}/", og_image=og),
+        encoding="utf-8",
     )
 
     # posts
@@ -232,20 +269,35 @@ def build() -> None:
                 article,
                 prefix="../",
                 canonical=f'{BASE}/posts/{p["slug"]}.html',
+                og_image=og,
+                og_type="article",
             ),
             encoding="utf-8",
         )
 
     # about
     meta, body = split_front_matter((CONTENT / "about.md").read_text(encoding="utf-8"))
-    about_body = markdown(body.strip())
+    about_body = f"<h1>{html.escape(meta.get('title', 'About'))}</h1>\n" + markdown(body.strip())
     (PUBLIC / "about.html").write_text(
-        shell(f'About — {TITLE}', meta.get("summary", DESC), about_body, prefix="", canonical=f"{BASE}/about.html"),
+        shell(
+            f'About — {TITLE}',
+            meta.get("summary", DESC),
+            about_body,
+            prefix="",
+            canonical=f"{BASE}/about.html",
+            og_image=og,
+        ),
         encoding="utf-8",
     )
 
     # static
     (PUBLIC / "style.css").write_text((ROOT / "static" / "style.css").read_text(encoding="utf-8"), encoding="utf-8")
+    static_dir = ROOT / "static"
+    for src in static_dir.rglob("*"):
+        if src.is_file() and src.name != "style.css":
+            dst = PUBLIC / src.relative_to(static_dir)
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(src.read_bytes())
 
     # rss
     rss_items = []

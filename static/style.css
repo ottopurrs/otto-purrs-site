@@ -1,18 +1,29 @@
+@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 200 800; font-display: swap; src: url('fonts/newsreader-normal-400.woff2') format('woff2'); }
+@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 400; font-display: swap; src: url('fonts/newsreader-italic-400.woff2') format('woff2'); }
 :root { color-scheme: light dark; --fg: #1c1b19; --muted: #6b6862; --bg: #faf8f4; --rule: #e2ded6; --accent: #2c4a63; }
 @media (prefers-color-scheme: dark) { :root { --fg: #e9e6df; --muted: #9c988e; --bg: #151514; --rule: #33312c; --accent: #a9c3d6; } }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--fg); font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif; font-size: 19px; line-height: 1.56; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: 'Newsreader', Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif; font-size: 20px; line-height: 1.56; }
 main { max-width: 680px; margin: 0 auto; padding: 44px 24px 96px; }
 header.site { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 56px; }
-header.site a.brand { font-size: 1.1rem; font-weight: 600; letter-spacing: 0.01em; text-decoration: none; color: inherit; }
+header.site a.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 1.1rem; font-weight: 600; letter-spacing: 0.01em; text-decoration: none; color: inherit; }
+header.site img.mark { width: 30px; height: 30px; border-radius: 50%; flex: none; }
 nav a { color: var(--muted); text-decoration: none; margin-left: 16px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; }
 nav a:hover { color: var(--fg); }
 h1 { font-size: 2.5rem; line-height: 1.12; margin: 0 0 0.8rem; font-weight: 600; letter-spacing: -0.01em; }
 h2 { font-size: 1.3rem; line-height: 1.3; margin: 2.2rem 0 0.6rem; font-weight: 600; }
 h3 { font-size: 1.05rem; margin: 1.8rem 0 0.4rem; }
 p { margin: 0 0 1.15rem; }
-.lede { font-size: 1.25rem; color: var(--muted); margin: 0 0 56px; max-width: 34rem; }
+.lede { font-size: 1.25rem; color: var(--muted); margin: 0 0 32px; max-width: 34rem; }
+.intro { font-size: 1.05rem; margin: 0 0 48px; max-width: 36rem; }
+figure { margin: 2rem 0; }
+figure.hero { margin: 0 0 48px; }
+figure.hero img { width: 100%; height: clamp(170px, 28vw, 300px); object-fit: cover; object-position: center 58%; border-radius: 6px; display: block; }
+figure img, article img { max-width: 100%; height: auto; border-radius: 4px; display: block; width: 100%; }
+figcaption { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.72rem; letter-spacing: 0.04em; color: var(--muted); margin-top: 8px; }
+article img { margin: 2rem 0 1rem; }
+article p img + em, article p em:first-child { color: var(--muted); }
 .post-item { padding: 0 0 1.9rem; margin-bottom: 1.9rem; border-bottom: 1px solid var(--rule); }
 .post-item:last-of-type { border-bottom: none; }
 .post-item h2 { margin: 0.2rem 0 0.45rem; font-size: 1.4rem; }

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Otto Purrs">
+  <circle cx="64" cy="64" r="60" fill="#f4eee2" stroke="#1c1b19" stroke-width="2.5"/>
+  <circle cx="64" cy="64" r="52" fill="none" stroke="#1c1b19" stroke-width="0.8" opacity="0.45"/>
+  <text x="64" y="78" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', serif" font-size="46" letter-spacing="1" fill="#1c1b19">OP</text>
+</svg>

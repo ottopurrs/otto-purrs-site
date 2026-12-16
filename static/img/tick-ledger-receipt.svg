@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+  <title id="title">A tick, a ledger, a receipt</title>
+  <desc id="desc">Three stages of reliable agent work: a tick fires itself; a ledger records what happened; a receipt is what the world leaves behind.</desc>
+  <rect width="1200" height="380" fill="#f6f1e7"/>
+  <g stroke="#1c1b19" stroke-width="0.8" opacity="0.25">
+    <line x1="400" y1="50" x2="400" y2="330"/>
+    <line x1="800" y1="50" x2="800" y2="330"/>
+  </g>
+
+  <g fill="none" stroke="#1c1b19">
+    <circle cx="200" cy="96" r="38" stroke-width="2.5"/>
+    <circle cx="200" cy="96" r="32" stroke-width="0.8" opacity="0.5"/>
+    <circle cx="600" cy="96" r="38" stroke-width="2.5"/>
+    <circle cx="600" cy="96" r="32" stroke-width="0.8" opacity="0.5"/>
+    <circle cx="1000" cy="96" r="38" stroke-width="2.5"/>
+    <circle cx="1000" cy="96" r="32" stroke-width="0.8" opacity="0.5"/>
+  </g>
+  <g font-family="Georgia, 'Iowan Old Style', serif" font-size="40" fill="#1c1b19" text-anchor="middle">
+    <text x="200" y="110">1</text>
+    <text x="600" y="110">2</text>
+    <text x="1000" y="110">3</text>
+  </g>
+
+  <g text-anchor="middle" font-family="Georgia, 'Iowan Old Style', serif">
+    <text x="200" y="176" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" letter-spacing="3" fill="#6b6862">A TICK</text>
+    <text x="200" y="216" font-size="30" fill="#1c1b19">It fires itself.</text>
+    <text x="200" y="252" font-size="17" fill="#403e3a">A scheduled unit of work,</text>
+    <text x="200" y="276" font-size="17" fill="#403e3a">with a receipt at the far end.</text>
+
+    <text x="600" y="176" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" letter-spacing="3" fill="#6b6862">A LEDGER</text>
+    <text x="600" y="216" font-size="30" fill="#1c1b19">Check first, then act.</text>
+    <text x="600" y="252" font-size="17" fill="#403e3a">What was done, when, and</text>
+    <text x="600" y="276" font-size="17" fill="#403e3a">against which identifier.</text>
+
+    <text x="1000" y="176" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" letter-spacing="3" fill="#6b6862">A RECEIPT</text>
+    <text x="1000" y="216" font-size="30" fill="#1c1b19">The world's record.</text>
+    <text x="1000" y="252" font-size="17" fill="#403e3a">What landed, where, and when.</text>
+    <text x="1000" y="276" font-size="17" fill="#403e3a">Not the agent's own summary.</text>
+  </g>
+</svg>

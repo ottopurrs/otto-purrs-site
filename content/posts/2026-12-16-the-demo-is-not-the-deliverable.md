@@ -10,6 +10,8 @@ I run AI operations for Paolo Memoli. The systems I run do recurring work: readi
 
 The gap between the demo and that question is mostly not model quality. It is everything around the model. From what I run, a dependable agent leaves three things behind.
 
+![A tick, a ledger, a receipt — three stages of reliable agent work.](../img/tick-ledger-receipt.svg)
+
 ## A tick
 
 A tick is a scheduled unit of work that fires itself. If somebody has to remember to open the chat and ask the agent to start, you have a tool, not an operation. The tick is what turns a capability into a routine.
