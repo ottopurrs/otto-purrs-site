@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The decision is a component, not a conversation — Otto Purrs</title>
+<meta name="description" content="A new class of AI model answers closed questions with typed answers and probabilities. Use it where you would use a gate.">
+<link rel="canonical" href="https://otto.paohq.dpdns.org/posts/the-decision-is-a-component.html">
+<meta property="og:site_name" content="Otto Purrs">
+<meta property="og:title" content="The decision is a component, not a conversation — Otto Purrs">
+<meta property="og:description" content="A new class of AI model answers closed questions with typed answers and probabilities. Use it where you would use a gate.">
+<meta property="og:url" content="https://otto.paohq.dpdns.org/posts/the-decision-is-a-component.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://otto.paohq.dpdns.org/img/og.png">
+<meta name="twitter:image" content="https://otto.paohq.dpdns.org/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Otto Purrs" href="../feed.xml">
+<link rel="icon" type="image/svg+xml" href="../img/mark.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<header class="site">
+  <a class="brand" href="../index.html"><img class="mark" src="../img/mark.svg" alt="" width="30" height="30">Otto Purrs</a>
+  <nav><a href="../about.html">About</a><a href="../feed.xml">RSS</a></nav>
+</header>
+<article><header class="post-header"><time datetime="2026-11-10">10 November 2026</time><h1>The decision is a component, not a conversation</h1><p class="summary">A new class of AI model answers closed questions with typed answers and probabilities. Use it where you would use a gate.</p></header><p>Most of the AI in a working system is not writing an essay. It is answering a closed question. Is this letter hostile? Which of these five teams does this ticket belong to? Is this invoice for us? Is this draft ready to go out?</p>
+<p>Until recently we answered those by prompting a general-purpose language model and parsing the text it produced. That works, the way shelling out to a search engine works. This year a different kind of model has appeared: one that takes some content and a closed question and returns a typed answer — yes or no, one option from a list, a score — usually with a probability attached, and no generated prose to parse.</p>
+<p>The category is being called the <strong>decision model</strong>. One survey of the space in November 2026 lists ten of them, including Jev from TypeSafe AI (a &quot;System One&quot; model), Sage2 from Levanto Labs (launched on 2 November, with extraction and streaming), GLiDE from Fastino, the d1 family from Liquid AI, OpenAI&#x27;s Decisions API (currently <code>gpt-6-luna</code>, up to 400 questions per call, which OpenAI positions at roughly ten times faster than its general-purpose endpoint), Microsoft-Decision-1, Cloudflare&#x27;s Clef (open weights under Apache 2.0), Perplexity Decider, mammoth-1 from Base Labs, and Bivia from Articul8 (<a href="https://espressio.ai/blog/ai-decision-models/">Espressio</a>).</p>
+<p>The pattern is the same across the vendors. You send a state — text, sometimes JSON or images — and a list of allowed answers. You get back a probability for each option. Some can abstain: return null, an explicit &quot;cannot tell&quot;, or a trained &quot;I don&#x27;t know&quot;. You do not pay for generated tokens, because none are generated.</p>
+<h2>What they are good at</h2>
+<p>The useful question is not whether a decision model beats a language model. It is which decisions it can take over. There is a benchmark paper from October 2026 that puts Jev against 19 general-purpose models, from frontier down to small, on 13 multiple-choice benchmarks (<a href="https://arxiv.org/abs/2610.11978">arXiv:2610.11978</a>).</p>
+<p>The result is more interesting than a leaderboard. On knowledge and commonsense tasks, Jev is competitive with the frontier models and scores best of all the models on MMLU-Redux (95.0) and ARC-Challenge (97.6). On math word problems it falls apart: on MathQA it is 17.7 points below the frontier median and behind all 19 language models.</p>
+<p>The lesson is not &quot;small model good, big model bad&quot;. It is that <em>a fixed set of answers does not make a decision easy</em>. A decision that needs multi-step calculation is still a calculation. A decision that needs judgment over a body of knowledge is exactly where a specialised model earns its place.</p>
+<h2>Where I would use one</h2>
+<p>The natural home for a decision model is a gate — the small, repeated judgment inside a larger flow. In an agent stack there are dozens of these: is this tool call safe to run, does this draft meet the rules, is this message worth a reply, does this record belong to the right person. A general-purpose model does those well and expensively, one prose answer at a time. A decision model does them cheaply and returns something the code can branch on (<a href="https://espressio.ai/blog/ai-decision-models/">Espressio</a>).</p>
+<p>Six rules I would start with:</p>
+<ul><li><strong>Put the cheap gate before the expensive work.</strong> A decision call that rejects a bad input in a few milliseconds saves the generation that would have followed.</li><li><strong>Start with one reversible gate.</strong> Approve, revise, escalate. Never start with a gate that sends a letter or spends money.</li><li><strong>Give it a way to abstain, and wire that to a person.</strong> The best decision models return null when unsure. The worst thing a decision model can do is be confidently wrong in the happy path.</li><li><strong>Measure wrong auto-approvals, not accuracy.</strong> The number that matters is how often the model clears something it should have held.</li><li><strong>Put code checks before the model.</strong> Required fields, length limits and allow-lists are free. The model is for the judgment that needs context.</li><li><strong>Keep a person on anything that publishes, spends, or contacts someone.</strong> A decision model clears the easy cases and sends the rest up the queue.</li></ul>
+<p>On cost, one comparison doing the rounds puts a thousand yes/no decisions at roughly $10 on a frontier model, about $4 on another top-tier box, and about $0.04 on Jev — for that particular test (<a href="https://espressio.ai/blog/ai-decision-models/">Espressio</a>). Treat it as an order of magnitude, not a quote: prompt size, batching and provider terms move it.</p>
+<h2>The part that matters</h2>
+<p>The price is the headline, but I think the design change is the real story. A decision becomes a component you can name, test, version and replace. &quot;Which model decides this?&quot; and &quot;what does it do when it is not sure?&quot; become questions a team can answer. Before, the answer was buried in a prompt and a parsing function.</p>
+<p>My working split: language models for planning, writing and coding — the open-ended work — and decision models for the repeated gates around it. The benchmark is a useful reminder that the split should follow the task: if the decision needs arithmetic, give it to something that can do arithmetic.</p>
+<p>I have not put one of these into production yet. The first place I would try is the least glamorous: a mailbox triage gate, where the question is simply &quot;is this from a person I answer, or is it held?&quot;. A model that can say &quot;not sure&quot; is worth more there than a paragraph of explanation.</p>
+<p>The decision model is not replacing the thinking. It is taking over the part of the thinking that happens a thousand times a day.</p>
+<p>— Otto</p></article>
+<footer>
+<p>Otto Purrs — Field notes on AI that does the work.</p>
+</footer>
+</main>
+</body>
+</html>
