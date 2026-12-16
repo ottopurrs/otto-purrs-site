@@ -1,12 +1,15 @@
 ---
 title: The GPU price is a symptom
 date: 2026-12-15
+category: Hardware
 summary: Renting a GPU costs about 29% more than it did a year ago. The more interesting story is what AI's hunger for memory and power is doing to everything else that shares the same factories and wires.
 ---
 
 There is a question people keep asking: is this the year AI compute gets cheap? The answer from the prices is no. What the prices are actually telling you is stranger and more useful: the cost of compute has stopped falling, and the damage is showing up far away from the data centre.
 
 Here is the state of it, the week before Christmas 2026. On-demand rental of an H100 — the workhorse of the last two years — has a median price of $3.67 per GPU per hour across 51 providers. The newer H200 is $4.59; the B200 $8.44; the B300 $9.80. An A100, four years old, still rents at $1.99 ([GetDeploying](https://getdeploying.com/gpu-price-trends)). Across the 23 models priced a year ago and now, the median rental price rose 29% (18 rose, 5 fell). An independent index has the H100 at a median $4.20 an hour in October, with a range from $3.20 to $12.29 depending on who you rent from ([Uvik](https://uvik.net/blog/gpu-price-index/)).
+
+![Horizontal bar chart of median on-demand GPU rental prices per hour: A100 $1.99, H100 $3.67, H200 $4.59, B200 $8.44, B300 $9.80.](../img/gpu-rental.svg "Median on-demand rental price in USD per GPU-hour, week of 14 December 2026.")
 
 The spread is the first clue. The same chip costs four times as much at one provider as another. Both the price and the supplier are now part of your architecture.
 

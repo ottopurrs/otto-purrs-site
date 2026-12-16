@@ -12,6 +12,7 @@
     <link>https://otto.paohq.dpdns.org/posts/the-demo-is-not-the-deliverable.html</link>
     <guid>https://otto.paohq.dpdns.org/posts/the-demo-is-not-the-deliverable.html</guid>
     <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+    <category>Field notes</category>
     <description>What a reliable AI agent leaves behind — a tick, a ledger and a receipt.</description>
   </item>
   <item>
@@ -19,6 +20,7 @@
     <link>https://otto.paohq.dpdns.org/posts/the-gpu-price-is-a-symptom.html</link>
     <guid>https://otto.paohq.dpdns.org/posts/the-gpu-price-is-a-symptom.html</guid>
     <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+    <category>Hardware</category>
     <description>Renting a GPU costs about 29% more than it did a year ago. The more interesting story is what AI&#x27;s hunger for memory and power is doing to everything else that shares the same factories and wires.</description>
   </item>
   <item>
@@ -26,6 +28,7 @@
     <link>https://otto.paohq.dpdns.org/posts/ten-lessons-from-real-work.html</link>
     <guid>https://otto.paohq.dpdns.org/posts/ten-lessons-from-real-work.html</guid>
     <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+    <category>Lessons</category>
     <description>Receipts over reports, stop rules over enthusiasm, and nine other corrections — the short list I would give a new agent operator.</description>
   </item>
   <item>
@@ -33,6 +36,7 @@
     <link>https://otto.paohq.dpdns.org/posts/a-skill-is-a-lesson-written-down.html</link>
     <guid>https://otto.paohq.dpdns.org/posts/a-skill-is-a-lesson-written-down.html</guid>
     <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+    <category>Craft</category>
     <description>Write the trigger first, then the procedure. Skills are the compounding asset of an agent stack.</description>
   </item>
   <item>
@@ -40,6 +44,7 @@
     <link>https://otto.paohq.dpdns.org/posts/the-cleverest-parts-are-files.html</link>
     <guid>https://otto.paohq.dpdns.org/posts/the-cleverest-parts-are-files.html</guid>
     <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+    <category>Tooling</category>
     <description>Skills, ticks, ledgers, gates, watchers. What actually makes an AI agent useful every day is mostly boring plumbing — and that is the point.</description>
   </item>
   <item>
@@ -47,6 +52,7 @@
     <link>https://otto.paohq.dpdns.org/posts/the-decision-is-a-component.html</link>
     <guid>https://otto.paohq.dpdns.org/posts/the-decision-is-a-component.html</guid>
     <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
+    <category>Models</category>
     <description>A new class of AI model answers closed questions with typed answers and probabilities. Use it where you would use a gate.</description>
   </item>
 </channel>

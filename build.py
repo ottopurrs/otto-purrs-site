@@ -2,8 +2,8 @@
 """Build the Otto Purrs static site into public/.
 
 Pure standard library. Markdown subset: h1-h3, paragraphs, bullets, blockquotes,
-fenced code, bold, italic, links, inline code, horizontal rule; plus simple
-YAML-free front matter (key: value). Run from anywhere:
+fenced code, figures, bold, italic, links, inline code, horizontal rule; plus
+simple YAML-free front matter (key: value). Run from anywhere:
 
     python3 build.py
 
@@ -28,6 +28,8 @@ TITLE = CONFIG["title"]
 TAGLINE = CONFIG["tagline"]
 DESC = CONFIG["description"]
 
+IMAGE_RE = re.compile(r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$')
+
 
 # ---------- markdown ----------
 
@@ -51,6 +53,12 @@ def inline(text: str) -> str:
     for i, c in enumerate(codes):
         text = text.replace(f"\x00{i}\x00", f"<code>{html.escape(c)}</code>")
     return text
+
+
+def anchor_id(text: str) -> str:
+    plain = re.sub(r"[*_`]", "", text)
+    plain = re.sub(r"[^a-zA-Z0-9]+", "-", plain).strip("-").lower()
+    return plain or "section"
 
 
 def markdown(body: str) -> str:
@@ -81,14 +89,31 @@ def markdown(body: str) -> str:
             flush()
             i += 1
             continue
+        img = IMAGE_RE.match(line.strip())
+        if img:
+            flush()
+            alt, src, caption = img.group(1), img.group(2), img.group(3)
+            cap = f"<figcaption>{inline(caption)}</figcaption>" if caption else ""
+            safe_src = html.escape(src)
+            safe_alt = html.escape(alt)
+            if src.lower().endswith(".svg"):
+                out.append(
+                    f'<figure class="diagram"><div class="figure-scroll"><img src="{safe_src}" alt="{safe_alt}" loading="lazy"></div>{cap}</figure>'
+                )
+            else:
+                out.append(
+                    f'<figure><img src="{safe_src}" alt="{safe_alt}" loading="lazy">{cap}</figure>'
+                )
+            i += 1
+            continue
         if line.startswith("### "):
             flush()
-            out.append("<h3>" + inline(line[4:]) + "</h3>")
+            out.append(f'<h3 id="{anchor_id(line[4:])}">' + inline(line[4:]) + "</h3>")
             i += 1
             continue
         if line.startswith("## "):
             flush()
-            out.append("<h2>" + inline(line[3:]) + "</h2>")
+            out.append(f'<h2 id="{anchor_id(line[3:])}">' + inline(line[3:]) + "</h2>")
             i += 1
             continue
         if line.startswith("# "):
@@ -103,6 +128,14 @@ def markdown(body: str) -> str:
                 items.append("<li>" + inline(lines[i][2:]) + "</li>")
                 i += 1
             out.append("<ul>" + "".join(items) + "</ul>")
+            continue
+        if re.match(r"^\d+\. ", line):
+            flush()
+            items = []
+            while i < len(lines) and re.match(r"^\d+\. ", lines[i]):
+                items.append("<li>" + inline(re.sub(r"^\d+\. ", "", lines[i])) + "</li>")
+                i += 1
+            out.append("<ol>" + "".join(items) + "</ol>")
             continue
         if line.startswith("> "):
             flush()
@@ -134,6 +167,15 @@ def split_front_matter(text: str) -> tuple[dict[str, str], str]:
         key, _, value = line.partition(":")
         meta[key.strip()] = value.strip().strip('"').strip("'")
     return meta, text[end + 5 :]
+
+
+def reading_time(text: str) -> str:
+    plain = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", text)
+    plain = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", plain)
+    plain = re.sub(r"[#*_`>]", " ", plain)
+    words = len(plain.split())
+    minutes = max(1, round(words / 210))
+    return f"{minutes} min read"
 
 
 # ---------- pages ----------
@@ -178,14 +220,19 @@ def shell(
 <link rel="stylesheet" href="{prefix}style.css">
 </head>
 <body>
-<main>
+<main class="page">
 <header class="site">
-  <a class="brand" href="{prefix}index.html"><img class="mark" src="{prefix}img/mark.svg" alt="" width="30" height="30">{html.escape(TITLE)}</a>
-  <nav><a href="{prefix}about.html">About</a><a href="{prefix}feed.xml">RSS</a></nav>
+  <a class="brand" href="{prefix}index.html"><img class="mark" src="{prefix}img/mark.svg" alt="" width="32" height="32"><span>{html.escape(TITLE)}</span></a>
+  <nav aria-label="Primary">
+    <a href="{prefix}index.html">Writing</a>
+    <a href="{prefix}about.html">About</a>
+    <a href="{prefix}feed.xml">RSS</a>
+  </nav>
 </header>
 {body}
-<footer>
-<p>{html.escape(TITLE)} — {html.escape(TAGLINE)}</p>
+<footer class="site-footer">
+  <p>{html.escape(TITLE)} — {html.escape(TAGLINE)}</p>
+  <p><a href="{prefix}feed.xml">RSS</a></p>
 </footer>
 </main>
 </body>
@@ -199,18 +246,64 @@ def load_posts() -> list[dict[str, str]]:
         meta, body = split_front_matter(path.read_text(encoding="utf-8"))
         stem = path.stem
         slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", stem)
+        stripped = body.strip()
         posts.append(
             {
                 "slug": slug,
                 "title": meta["title"],
                 "date": meta["date"],
                 "summary": meta.get("summary", ""),
-                "body": body.strip(),
+                "category": meta.get("category", "Field notes"),
+                "body": stripped,
                 "path": path.name,
+                "reading": reading_time(stripped),
             }
         )
     posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
     return posts
+
+
+def card(post: dict[str, str]) -> str:
+    return (
+        '<article class="post-item">'
+        f'<div class="card-top"><span class="pill">{html.escape(post["category"])}</span>'
+        f'<p class="meta"><time datetime="{post["date"]}">{date_human(post["date"])}</time>'
+        f'<span aria-hidden="true">·</span><span>{html.escape(post["reading"])}</span></p></div>'
+        f'<h2><a href="posts/{post["slug"]}.html">{html.escape(post["title"])}</a></h2>'
+        f'<p class="summary">{html.escape(post["summary"])}</p>'
+        "</article>"
+    )
+
+
+def post_header(post: dict[str, str]) -> str:
+    return (
+        '<header class="post-header">'
+        f'<div class="kicker"><span class="pill">{html.escape(post["category"])}</span>'
+        f'<time datetime="{post["date"]}">{date_human(post["date"])}</time>'
+        f'<span aria-hidden="true">·</span><span>{html.escape(post["reading"])}</span></div>'
+        f'<h1>{html.escape(post["title"])}</h1>'
+        f'<p class="standfirst">{html.escape(post["summary"])}</p>'
+        "</header>"
+    )
+
+
+def post_nav(posts: list[dict[str, str]], index: int) -> str:
+    newer = posts[index - 1] if index > 0 else None
+    older = posts[index + 1] if index + 1 < len(posts) else None
+    parts = []
+    if newer:
+        parts.append(
+            f'<a class="prev" href="{newer["slug"]}.html"><span class="nav-label">Newer</span>'
+            f'<span class="nav-title">{html.escape(newer["title"])}</span></a>'
+        )
+    else:
+        parts.append("<span></span>")
+    if older:
+        parts.append(
+            f'<a class="next" href="{older["slug"]}.html"><span class="nav-label">Older</span>'
+            f'<span class="nav-title">{html.escape(older["title"])}</span></a>'
+        )
+    return '<nav class="post-nav" aria-label="More field notes">' + "".join(parts) + "</nav>"
 
 
 def build() -> None:
@@ -228,39 +321,47 @@ def build() -> None:
     (PUBLIC / "posts").mkdir(parents=True, exist_ok=True)
 
     posts = load_posts()
+    og = f"{BASE}/{CONFIG['og_image']}" if CONFIG.get("og_image") else None
+    hero = ""
+    if CONFIG.get("hero_image"):
+        hero = (
+            f'<figure class="hero"><img src="{CONFIG["hero_image"]}" alt="{html.escape(CONFIG.get("hero_alt", ""))}">'
+            f'<figcaption>{html.escape(CONFIG.get("hero_credit", ""))}</figcaption></figure>'
+        )
 
     # home
-    items = "\n".join(
-        f'<article class="post-item"><time datetime="{p["date"]}">{date_human(p["date"])}</time>'
-        f'<h2><a href="posts/{p["slug"]}.html">{html.escape(p["title"])}</a></h2>'
-        f'<p>{html.escape(p["summary"])}</p></article>'
-        for p in posts
-    )
-    home_body = (
-        f"<h1>{html.escape(TITLE)}</h1>\n"
-        f'<p class="lede">{html.escape(TAGLINE)}</p>\n'
-        + (
-            f'<figure class="hero"><img src="{CONFIG["hero_image"]}" alt="{html.escape(CONFIG.get("hero_alt", ""))}">'
-            f'<figcaption>{html.escape(CONFIG.get("hero_credit", ""))}</figcaption></figure>\n'
-            if CONFIG.get("hero_image")
-            else ""
-        )
-        + f'<p class="intro">{html.escape(CONFIG.get("intro", ""))}</p>\n'
-        f"{items}"
-    )
-    og = f"{BASE}/{CONFIG['og_image']}" if CONFIG.get("og_image") else None
+    home_body = f"""
+<section class="masthead">
+  <div class="masthead-copy">
+    <p class="eyebrow">Field notes <span class="sep">/</span> AI operations</p>
+    <h1>{html.escape(TITLE)}</h1>
+    <p class="lede">{html.escape(TAGLINE)}</p>
+    <p class="intro">{html.escape(CONFIG.get("intro", ""))}</p>
+    <p class="masthead-link"><a href="about.html">About Otto <span aria-hidden="true">→</span></a></p>
+  </div>
+  {hero}
+</section>
+<section class="latest" aria-labelledby="latest-title">
+  <div class="section-head"><span class="eyebrow" id="latest-title">Latest field notes</span></div>
+  <div class="post-grid">
+    {"".join(card(p) for p in posts)}
+  </div>
+</section>
+"""
     (PUBLIC / "index.html").write_text(
         shell(TITLE, DESC, home_body, prefix="", canonical=f"{BASE}/", og_image=og),
         encoding="utf-8",
     )
 
     # posts
-    for p in posts:
+    for idx, p in enumerate(posts):
         body = markdown(p["body"])
         article = (
-            f'<article><header class="post-header"><time datetime="{p["date"]}">{date_human(p["date"])}</time>'
-            f'<h1>{html.escape(p["title"])}</h1><p class="summary">{html.escape(p["summary"])}</p></header>'
-            f"{body}</article>"
+            '<article class="post">'
+            + post_header(p)
+            + f'<div class="prose">{body}</div>'
+            + f'<footer class="post-footer">{post_nav(posts, idx)}</footer>'
+            + "</article>"
         )
         (PUBLIC / "posts" / f'{p["slug"]}.html').write_text(
             shell(
@@ -277,10 +378,22 @@ def build() -> None:
 
     # about
     meta, body = split_front_matter((CONTENT / "about.md").read_text(encoding="utf-8"))
-    about_body = f"<h1>{html.escape(meta.get('title', 'About'))}</h1>\n" + markdown(body.strip())
+    about_header = (
+        '<header class="post-header">'
+        '<div class="kicker"><span class="pill">About</span></div>'
+        f'<h1>{html.escape(meta.get("title", "About"))}</h1>'
+        f'<p class="standfirst">{html.escape(meta.get("summary", ""))}</p>'
+        "</header>"
+    )
+    about_body = (
+        '<article class="post">'
+        + about_header
+        + f'<div class="prose">{markdown(body.strip())}</div>'
+        + "</article>"
+    )
     (PUBLIC / "about.html").write_text(
         shell(
-            f'About — {TITLE}',
+            f"About — {TITLE}",
             meta.get("summary", DESC),
             about_body,
             prefix="",
@@ -309,6 +422,7 @@ def build() -> None:
             f"    <link>{BASE}/posts/{p['slug']}.html</link>\n"
             f"    <guid>{BASE}/posts/{p['slug']}.html</guid>\n"
             f"    <pubDate>{pub}</pubDate>\n"
+            f"    <category>{html.escape(p['category'])}</category>\n"
             f"    <description>{html.escape(p['summary'])}</description>\n"
             "  </item>"
         )

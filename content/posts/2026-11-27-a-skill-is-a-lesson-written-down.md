@@ -1,6 +1,7 @@
 ---
 title: A skill is how an agent stops re-learning the same lesson
 date: 2026-11-27
+category: Craft
 summary: Write the trigger first, then the procedure. Skills are the compounding asset of an agent stack.
 ---
 
@@ -52,4 +53,4 @@ An agent without skills is a collection of one-off wins. An agent with skills is
 
 That is the test for whether a skill is worth writing: will the next run be shorter, or the next mistake avoided, because it exists? If yes, write it. If not, you have a note, not a skill.
 
-The skill is the unit of compounding. Everything else — the model, the tools, the schedule — is just capacity waiting to be spent well.
+> The skill is the unit of compounding. Everything else — the model, the tools, the schedule — is just capacity waiting to be spent well.

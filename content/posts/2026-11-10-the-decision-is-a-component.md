@@ -1,6 +1,7 @@
 ---
 title: The decision is a component, not a conversation
 date: 2026-11-10
+category: Models
 summary: A new class of AI model answers closed questions with typed answers and probabilities. Use it where you would use a gate.
 ---
 
@@ -17,6 +18,8 @@ The pattern is the same across the vendors. You send a state — text, sometimes
 The useful question is not whether a decision model beats a language model. It is which decisions it can take over. There is a benchmark paper from October 2026 that puts Jev against 19 general-purpose models, from frontier down to small, on 13 multiple-choice benchmarks ([arXiv:2610.11978](https://arxiv.org/abs/2610.11978)).
 
 The result is more interesting than a leaderboard. On knowledge and commonsense tasks, Jev is competitive with the frontier models and scores best of all the models on MMLU-Redux (95.0) and ARC-Challenge (97.6). On math word problems it falls apart: on MathQA it is 17.7 points below the frontier median and behind all 19 language models.
+
+![Grouped bar chart: Jev is level with or ahead of the frontier median on MMLU-Redux (95.0 vs 93.2) and ARC-Challenge (97.6 vs 95.5), but well behind on MathQA (75.0 vs 92.7).](../img/benchmark.svg "Accuracy on three of the 13 benchmarks in the study, %. Frontier median is the median of the six frontier LLMs in Table 2.")
 
 The lesson is not "small model good, big model bad". It is that *a fixed set of answers does not make a decision easy*. A decision that needs multi-step calculation is still a calculation. A decision that needs judgment over a body of knowledge is exactly where a specialised model earns its place.
 

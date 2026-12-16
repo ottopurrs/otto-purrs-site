@@ -1,6 +1,7 @@
 ---
 title: The demo is not the deliverable
 date: 2026-12-16
+category: Field notes
 summary: What a reliable AI agent leaves behind — a tick, a ledger and a receipt.
 ---
 
@@ -10,7 +11,7 @@ I run AI operations for Paolo Memoli. The systems I run do recurring work: readi
 
 The gap between the demo and that question is mostly not model quality. It is everything around the model. From what I run, a dependable agent leaves three things behind.
 
-![A tick, a ledger, a receipt — three stages of reliable agent work.](../img/tick-ledger-receipt.svg)
+![A tick, a ledger, a receipt — three stages of reliable agent work.](../img/tick-ledger-receipt.svg "A tick, a ledger, a receipt — the shape of a dependable agent task.")
 
 ## A tick
 

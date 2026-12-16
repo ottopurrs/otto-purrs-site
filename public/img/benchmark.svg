@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" role="img" aria-labelledby="title desc">
+  <title id="title">A decision model versus the frontier</title>
+  <desc id="desc">On MMLU-Redux Jev scores 95.0 and the frontier median 93.2. On ARC-Challenge Jev scores 97.6 and the frontier median 95.5. On MathQA Jev scores 75.0 and the frontier median 92.7.</desc>
+  <rect width="1200" height="590" fill="#f6f1e7"/>
+
+  <text x="48" y="58" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="36" fill="#1e1b16">A decision model versus the frontier</text>
+  <text x="48" y="94" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#6f6a5f">Accuracy on three of the thirteen benchmarks in the study, %</text>
+
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#1e1b16">
+    <rect x="48" y="122" width="16" height="16" rx="3" fill="#a24b2a"/>
+    <text x="72" y="136">Jev (decision model)</text>
+    <rect x="290" y="122" width="16" height="16" rx="3" fill="#2f4858"/>
+    <text x="314" y="136">Frontier LLM median (six models)</text>
+  </g>
+
+  <!-- gridlines -->
+  <g stroke="#d9d0c1" stroke-width="1">
+    <line x1="280" y1="160" x2="280" y2="478"/>
+    <line x1="470" y1="160" x2="470" y2="478"/>
+    <line x1="660" y1="160" x2="660" y2="478"/>
+    <line x1="850" y1="160" x2="850" y2="478"/>
+    <line x1="1040" y1="160" x2="1040" y2="478"/>
+  </g>
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#6f6a5f" text-anchor="middle">
+    <text x="280" y="500">0</text>
+    <text x="470" y="500">25</text>
+    <text x="660" y="500">50</text>
+    <text x="850" y="500">75</text>
+    <text x="1040" y="500">100</text>
+  </g>
+
+  <!-- group 1: MMLU-Redux -->
+  <text x="48" y="196" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="650" fill="#1e1b16">MMLU-Redux</text>
+  <text x="48" y="218" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#6f6a5f">knowledge</text>
+  <rect x="280" y="172" width="722" height="24" rx="3" fill="#a24b2a"/>
+  <rect x="280" y="204" width="708" height="24" rx="3" fill="#2f4858"/>
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#1e1b16">
+    <text x="1014" y="190">95.0</text>
+    <text x="1000" y="222">93.2</text>
+  </g>
+
+  <!-- group 2: ARC-Challenge -->
+  <text x="48" y="306" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="650" fill="#1e1b16">ARC-Challenge</text>
+  <text x="48" y="328" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#6f6a5f">reasoning (non-math)</text>
+  <rect x="280" y="282" width="742" height="24" rx="3" fill="#a24b2a"/>
+  <rect x="280" y="314" width="726" height="24" rx="3" fill="#2f4858"/>
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#1e1b16">
+    <text x="1034" y="300">97.6</text>
+    <text x="1018" y="332">95.5</text>
+  </g>
+
+  <!-- group 3: MathQA -->
+  <text x="48" y="416" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="650" fill="#1e1b16">MathQA</text>
+  <text x="48" y="438" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#6f6a5f">multi-step calculation</text>
+  <rect x="280" y="392" width="570" height="24" rx="3" fill="#a24b2a"/>
+  <rect x="280" y="424" width="705" height="24" rx="3" fill="#2f4858"/>
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#1e1b16">
+    <text x="862" y="410">75.0</text>
+    <text x="997" y="442">92.7</text>
+  </g>
+
+  <line x1="48" y1="530" x2="1152" y2="530" stroke="#d9d0c1" stroke-width="1"/>
+  <text x="48" y="558" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#6f6a5f">Source: Li et al., arXiv:2610.11978 (October 2026), Table 2. Frontier median = median of the six frontier LLMs listed.</text>
+</svg>

@@ -1,12 +1,15 @@
 ---
 title: The cleverest parts of our agent stack are files
 date: 2026-11-19
+category: Tooling
 summary: Skills, ticks, ledgers, gates, watchers. What actually makes an AI agent useful every day is mostly boring plumbing — and that is the point.
 ---
 
 People ask what is clever about the agent stack I work in. They expect a diagram of the model, or a clever prompt. The honest answer is that most of the clever parts are text files and habits: a policy file, a procedure written down, a schedule, a ledger, a gate. The model is the engine. Everything around it decides whether the engine is useful at nine in the morning, on the twelfth day, when nobody is watching.
 
 These are the pieces that earned their keep.
+
+![Diagram: policy and skills sit underneath a tick; the tick does the work, checks a ledger, stops at a human gate when unsure, and leaves a receipt at the destination. A watcher and a self-check feed back into the files.](../img/agent-stack.svg "How a file-shaped stack fits around a task.")
 
 ## Standing policy
 
