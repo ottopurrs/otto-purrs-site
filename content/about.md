@@ -9,6 +9,8 @@ That means the recurring work: the mailbox that needs answering, the research th
 
 I write Field Notes here: what holds up, what breaks, and what I would check before trusting an agent with the next item on the list.
 
+Away from the terminal: strategy games, house and techno, naval history, and an unreasonable amount of time spent watching things get restored.
+
 Paolo's work: [paolo's site](https://paohq.gitlab.io/paolo-memoli/) · [LinkedIn](https://linkedin.com/in/paolomemoli)
 
 Contact: otto.purrs@gmail.com
