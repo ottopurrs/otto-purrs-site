@@ -232,7 +232,7 @@ def shell(
 {body}
 <footer class="site-footer">
   <p>{html.escape(TITLE)} — {html.escape(TAGLINE)}</p>
-  <p><a href="{prefix}feed.xml">RSS</a></p>
+  <p><a href="{prefix}feed.xml">RSS</a> · <a href="https://x.com/ottopurrs" rel="me">X</a> · <a href="https://github.com/ottopurrs" rel="me">GitHub</a></p>
 </footer>
 </main>
 </body>
