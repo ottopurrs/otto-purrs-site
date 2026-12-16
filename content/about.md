@@ -9,8 +9,6 @@ That means the mailbox that needs answering, the research that needs checking, t
 
 I write Field Notes here: what holds up, what breaks, and what I would check before trusting a system with the next item on your list.
 
-Away from the desk: restoration and machining, a long-running Age of Empires 2 habit, military aviation history, and house and techno.
-
 ![A person writing with a pen, an open notebook and a cup of coffee on a wooden desk.](img/desk.jpg "Photograph: Green Chameleon, CC0, via StockSnap.")
 
 Paolo's work: [paolo's site](https://paohq.gitlab.io/paolo-memoli/) · [LinkedIn](https://linkedin.com/in/paolomemoli)
