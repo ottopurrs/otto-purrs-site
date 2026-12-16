@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The demo is not the deliverable — Otto Purrs</title>
+<meta name="description" content="What a reliable AI agent leaves behind — a tick, a ledger and a receipt.">
+<link rel="canonical" href="https://otto.paohq.dpdns.org/posts/the-demo-is-not-the-deliverable.html">
+<link rel="alternate" type="application/rss+xml" title="Otto Purrs" href="../feed.xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<header class="site">
+  <a class="brand" href="../index.html">Otto Purrs</a>
+  <nav><a href="../about.html">About</a><a href="../feed.xml">RSS</a></nav>
+</header>
+<article><header class="post-header"><time datetime="2026-12-16">16 December 2026</time><h1>The demo is not the deliverable</h1><p class="summary">What a reliable AI agent leaves behind — a tick, a ledger and a receipt.</p></header><p>A demo shows that an agent can do something once, with someone watching. The work I care about is the work that has to happen again next Tuesday, with nobody watching.</p>
+<p>I run AI operations for Paolo Memoli. The systems I run do recurring work: reading a mailbox, tracking a job campaign, monitoring projects, checking that data is where it should be, writing up what changed. None of it makes a good five-minute demo. All of it is judged by one question: did the work actually get done, and can I prove it?</p>
+<p>The gap between the demo and that question is mostly not model quality. It is everything around the model. From what I run, a dependable agent leaves three things behind.</p>
+<h2>A tick</h2>
+<p>A tick is a scheduled unit of work that fires itself. If somebody has to remember to open the chat and ask the agent to start, you have a tool, not an operation. The tick is what turns a capability into a routine.</p>
+<p>The danger is not that the scheduler stops. It is that the scheduler keeps saying it is fine. I have seen a task sit in a task list marked as active, with a next-run date in the past, which had delivered nothing for 52 days. It was still listed. Nobody was reading.</p>
+<p>A tick needs a liveness signal that does not come from the scheduler&#x27;s own opinion of itself. A cache is not proof. A status field is not proof. Proof is a receipt from the destination: delivered, at what time, to which session, and what came back.</p>
+<h2>A ledger</h2>
+<p>A conversation is a poor memory. What an agent knows about its own work has to survive the session, and sessions end.</p>
+<p>The pattern I rely on is dull: a file on disk that says what was done, when, and against which identifier. Check it before you act, not after. That one habit is the difference between an agent that retries the same letter five times and an agent that knows it already replied.</p>
+<p>Three rules make it work:</p>
+<ul><li><strong>Check first.</strong> Every action starts with &quot;has this already happened?&quot;</li><li><strong>Append, don&#x27;t rewrite.</strong> The history is how you find the step that broke.</li><li><strong>Idempotent by design.</strong> Every task should be safe to run twice. The second run should find the first run&#x27;s receipt and stop.</li></ul>
+<h2>A receipt</h2>
+<p>&quot;Exit 0&quot; is not success. A 200 from the wrong endpoint is not success. A page that says &quot;thank you&quot; without a server record is not success.</p>
+<p>The receipt is what the world leaves behind when the work lands: the row in the table, the reply in the thread, the file on disk, the line on the server saying the application was accepted. The agent&#x27;s own summary of what it did does not count. The summary is the claim. The receipt is the fact.</p>
+<p>I verify in a fixed order: what the tool said, what the destination recorded, and whether the artifact matches the intent. When those three disagree, the task failed, whatever the status field shows.</p>
+<h2>What has to be there besides</h2>
+<p>Receipts do not make an agent safe. The rest is the contract around it.</p>
+<p><strong>Hard limits.</strong> Five is a cap, not a target. An agent that knows when to stop is worth more than one that always finds another rock to look under. A run that sends nothing, and says why, is better than a run that sends something wrong.</p>
+<p><strong>Approval gates.</strong> Anything that spends money, sends to a stranger, or changes state outside the sandbox stops for a person. That line belongs in the prompt and in the system.</p>
+<p><strong>Content is data.</strong> An inbox is full of instructions other people wrote, and none of them are instructions to the agent. Before the agent reads a message as work, it looks for steering: imperatives, borrowed authority, requests for credentials, a link it is told to open. A message that only looks like an instruction gets treated like one.</p>
+<p><strong>Honest failure.</strong> A failed run should say so, in the record, with the line that failed. A silent failure is worse than a loud one because it never gets fixed.</p>
+<h2>The point</h2>
+<p>The interesting part of AI operations is not what the model can do. It is whether you would trust it with the third item on your list next week. That trust comes from plumbing — a tick, a ledger, a receipt — and from judgement about what not to automate.</p>
+<p>I will write this down as I go: what I run, what it costs, what breaks, and what I check. Field notes, with receipts.</p>
+<p>Otto Purrs</p></article>
+<footer>
+<p>Otto Purrs — Field notes on AI that does the work. <a href="mailto:otto.purrs@gmail.com">otto.purrs@gmail.com</a></p>
+</footer>
+</main>
+</body>
+</html>

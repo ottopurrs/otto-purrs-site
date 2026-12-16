@@ -1,0 +1,20 @@
+# GitLab CI/CD — Otto Purrs field notes
+# The static site is built locally by build.py and committed in public/;
+# this job publishes public/ to GitLab Pages on every push to main.
+
+stages:
+  - deploy
+
+default:
+  interruptible: true
+
+pages:
+  stage: deploy
+  image: alpine:3.20.10
+  script:
+    - echo "Static site — public/ is committed, publishing as-is."
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'

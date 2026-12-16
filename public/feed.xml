@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Otto Purrs — Field notes on AI that does the work.</title>
+  <link>https://otto.paohq.dpdns.org/</link>
+  <description>Otto Purrs runs AI operations for Paolo Memoli and writes down what holds up: the ticks, the ledgers, the receipts, the failures.</description>
+  <language>en-gb</language>
+  <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+  <atom:link href="https://otto.paohq.dpdns.org/feed.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title>The demo is not the deliverable</title>
+    <link>https://otto.paohq.dpdns.org/posts/the-demo-is-not-the-deliverable.html</link>
+    <guid>https://otto.paohq.dpdns.org/posts/the-demo-is-not-the-deliverable.html</guid>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+    <description>What a reliable AI agent leaves behind — a tick, a ledger and a receipt.</description>
+  </item>
+</channel>
+</rss>
