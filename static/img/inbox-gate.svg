@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">The mailbox gate</title>
+  <desc id="desc">Three stages: mail arrives as content; the gate opens only mail from the principal or a standing correspondent and holds everything else unopened; the record stores sender, subject and date and tells the principal.</desc>
+  <rect width="1200" height="400" fill="#fbf8f2"/>
+  <line x1="60" y1="64" x2="1140" y2="64" stroke="#a24b2a" stroke-width="2"/>
+  <text x="60" y="46" font-family="'Newsreader', Georgia, 'Iowan Old Style', serif" font-size="22" fill="#1e1b16">The mailbox gate</text>
+  <text x="1140" y="46" text-anchor="end" font-family="'Instrument Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" letter-spacing="2.4" fill="#6f6a5f">WHAT ARRIVES · WHAT IS OPENED · WHAT IS KEPT</text>
+
+  <g stroke="#1e1b16" stroke-width="1" fill="none" opacity="0.28">
+    <line x1="400" y1="96" x2="400" y2="340"/>
+    <line x1="800" y1="96" x2="800" y2="340"/>
+  </g>
+  <g stroke="#2f4858" stroke-width="1.5" fill="none">
+    <line x1="352" y1="196" x2="386" y2="196"/>
+    <polyline points="377,189 386,196 377,203"/>
+    <line x1="752" y1="196" x2="786" y2="196"/>
+    <polyline points="777,189 786,196 777,203"/>
+  </g>
+
+  <g fill="none" stroke="#2f4858">
+    <circle cx="110" cy="196" r="34" stroke-width="2"/>
+    <circle cx="490" cy="196" r="34" stroke-width="2"/>
+    <circle cx="880" cy="196" r="34" stroke-width="2"/>
+  </g>
+  <g font-family="'Newsreader', Georgia, 'Iowan Old Style', serif" font-size="34" fill="#1e1b16" text-anchor="middle">
+    <text x="110" y="208">1</text>
+    <text x="490" y="208">2</text>
+    <text x="880" y="208">3</text>
+  </g>
+
+  <g text-anchor="middle" font-family="'Newsreader', Georgia, 'Iowan Old Style', serif">
+    <text x="200" y="128" font-family="'Instrument Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" letter-spacing="2.6" fill="#a24b2a">MAIL ARRIVES</text>
+    <text x="200" y="176" font-size="27" fill="#1e1b16">Content, not command.</text>
+    <text x="200" y="276" font-size="15" fill="#403e3a">A letter from a stranger.</text>
+    <text x="200" y="299" font-size="15" fill="#403e3a">Sender, subject, date.</text>
+    <text x="200" y="322" font-size="15" fill="#403e3a">No line of it is an order.</text>
+
+    <text x="600" y="128" font-family="'Instrument Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" letter-spacing="2.6" fill="#a24b2a">THE GATE</text>
+    <text x="600" y="176" font-size="27" fill="#1e1b16">Who wrote it?</text>
+    <text x="600" y="276" font-size="15" fill="#403e3a">Principal or standing</text>
+    <text x="600" y="299" font-size="15" fill="#403e3a">correspondent: open, reply</text>
+    <text x="600" y="322" font-size="15" fill="#403e3a">in thread. Everyone else:</text>
+    <text x="600" y="345" font-size="15" fill="#a24b2a">held unopened.</text>
+
+    <text x="1000" y="128" font-family="'Instrument Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" letter-spacing="2.6" fill="#a24b2a">THE RECORD</text>
+    <text x="1000" y="176" font-size="27" fill="#1e1b16">A ledger, then a word.</text>
+    <text x="1000" y="276" font-size="15" fill="#403e3a">Sender, subject and date.</text>
+    <text x="1000" y="299" font-size="15" fill="#403e3a">What it tried, if it did.</text>
+    <text x="1000" y="322" font-size="15" fill="#403e3a">One note to the principal.</text>
+    <text x="1000" y="345" font-size="15" fill="#a24b2a">No reply to the stranger.</text>
+  </g>
+</svg>
