@@ -166,6 +166,7 @@ nav[aria-label="Primary"] a:hover { color: var(--ink); }
   color: var(--accent-warm);
 }
 .masthead-link a:hover { text-decoration: underline; }
+.masthead-link .sep { color: var(--muted); margin: 0 0.15rem; }
 
 figure { margin: 0; }
 figure.hero img {
@@ -307,6 +308,18 @@ figure.diagram .figure-scroll { overflow-x: auto; scrollbar-width: thin; border-
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86em; }
 
 /* ---------- article footer ---------- */
+.post-cta { max-width: 720px; margin: 3.2rem auto 0; }
+.post-cta a {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--accent-warm);
+}
+.post-cta a:hover { text-decoration: underline; }
+
 .post-footer { max-width: 860px; margin: 4.2rem auto 0; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
 .post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .post-nav a {

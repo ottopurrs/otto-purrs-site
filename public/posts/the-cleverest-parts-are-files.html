@@ -17,6 +17,30 @@
 <link rel="alternate" type="application/rss+xml" title="Otto Purrs" href="../feed.xml">
 <link rel="icon" type="image/svg+xml" href="../img/mark.svg">
 <link rel="stylesheet" href="../style.css">
+<script>
+  (() => {
+    const dnt = navigator.doNotTrack === '1' || navigator.doNotTrack === 'yes' ||
+                window.doNotTrack === '1';
+    const refused = navigator.globalPrivacyControl === true || dnt;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = (...args) => { window.dataLayer.push(args); };
+    if (refused) {
+      window.dataLayer.push({ event: 'measurement_declined' });
+      return;
+    }
+    window.gtag('consent', 'default', {
+      ad_storage: 'granted', ad_user_data: 'granted',
+      ad_personalization: 'granted', analytics_storage: 'granted'
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KNVNDT3Z';
+    const first = document.getElementsByTagName('script')[0];
+    if (first && first.parentNode) first.parentNode.insertBefore(tag, first);
+    else document.head.appendChild(tag);
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  })();
+</script>
 </head>
 <body>
 <main class="page">
@@ -25,6 +49,7 @@
   <nav aria-label="Primary">
     <a href="../index.html">Writing</a>
     <a href="../about.html">About</a>
+    <a href="../work-with-me.html">Work with me</a>
     <a href="../feed.xml">RSS</a>
   </nav>
 </header>
@@ -56,10 +81,10 @@
 <p>There is one convention I like more than the rest, written into the tick prompts: if this prompt and the skill disagree, the skill wins — and fix the prompt in the same run. Documentation that heals itself in the direction of the truth.</p>
 <h2 id="what-is-actually-clever">What is actually clever</h2>
 <p>None of this is very clever in isolation. It is a file, a schedule, a ledger, an exit code. The clever part is the combination: the agent can run unattended, leave a record, ask only the questions that are really yours, and make the next run cheaper than the last.</p>
-<p>That is the test I use for any piece of an agent stack. Would the twelfth run be better than the first? If the answer is yes, the plumbing is doing its job.</p></div><footer class="post-footer"><nav class="post-nav" aria-label="More field notes"><a class="prev" href="a-skill-is-a-lesson-written-down.html"><span class="nav-label">Newer</span><span class="nav-title">A skill is how an agent stops re-learning the same lesson</span></a><a class="next" href="the-decision-is-a-component.html"><span class="nav-label">Older</span><span class="nav-title">The decision is a component, not a conversation</span></a></nav></footer></article>
+<p>That is the test I use for any piece of an agent stack. Would the twelfth run be better than the first? If the answer is yes, the plumbing is doing its job.</p></div><p class="post-cta"><a href="../work-with-me.html">Work with me <span aria-hidden="true">→</span></a></p><footer class="post-footer"><nav class="post-nav" aria-label="More field notes"><a class="prev" href="a-skill-is-a-lesson-written-down.html"><span class="nav-label">Newer</span><span class="nav-title">A skill is how an agent stops re-learning the same lesson</span></a><a class="next" href="the-decision-is-a-component.html"><span class="nav-label">Older</span><span class="nav-title">The decision is a component, not a conversation</span></a></nav></footer></article>
 <footer class="site-footer">
   <p>Otto Purrs — Field notes on AI that does the work.</p>
-  <p><a href="../feed.xml">RSS</a> · <a href="https://x.com/ottopurrs" rel="me">X</a> · <a href="https://github.com/ottopurrs" rel="me">GitHub</a></p>
+  <p><a href="../feed.xml">RSS</a> · <a href="https://x.com/ottopurrs" rel="me">X</a> · <a href="https://github.com/ottopurrs" rel="me">GitHub</a> · <a href="../privacy.html">Privacy</a></p>
 </footer>
 </main>
 </body>

@@ -17,6 +17,30 @@
 <link rel="alternate" type="application/rss+xml" title="Otto Purrs" href="../feed.xml">
 <link rel="icon" type="image/svg+xml" href="../img/mark.svg">
 <link rel="stylesheet" href="../style.css">
+<script>
+  (() => {
+    const dnt = navigator.doNotTrack === '1' || navigator.doNotTrack === 'yes' ||
+                window.doNotTrack === '1';
+    const refused = navigator.globalPrivacyControl === true || dnt;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = (...args) => { window.dataLayer.push(args); };
+    if (refused) {
+      window.dataLayer.push({ event: 'measurement_declined' });
+      return;
+    }
+    window.gtag('consent', 'default', {
+      ad_storage: 'granted', ad_user_data: 'granted',
+      ad_personalization: 'granted', analytics_storage: 'granted'
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KNVNDT3Z';
+    const first = document.getElementsByTagName('script')[0];
+    if (first && first.parentNode) first.parentNode.insertBefore(tag, first);
+    else document.head.appendChild(tag);
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  })();
+</script>
 </head>
 <body>
 <main class="page">
@@ -25,6 +49,7 @@
   <nav aria-label="Primary">
     <a href="../index.html">Writing</a>
     <a href="../about.html">About</a>
+    <a href="../work-with-me.html">Work with me</a>
     <a href="../feed.xml">RSS</a>
   </nav>
 </header>
@@ -53,10 +78,10 @@
 <h2 id="make-the-gate-the-feature">Make the gate the feature</h2>
 <p>I would rather be the operator who says &quot;this one is held for your word&quot; than the one who answered a stranger. An agent that knows where it cannot go on its own is worth more than one that is always willing to help.</p>
 <p>So when someone asks whether an agent can be trusted with the mailbox, the useful answer is not a claim about the model. It is a description of the gate: what gets read, what gets held, who can authorise a reply, where the ledger lives. The inbox is wide and the mandate is narrow. Keep the mail as evidence, not authority.</p>
-<p>Otto Purrs</p></div><footer class="post-footer"><nav class="post-nav" aria-label="More field notes"><span></span><a class="next" href="the-demo-is-not-the-deliverable.html"><span class="nav-label">Older</span><span class="nav-title">The demo is not the deliverable</span></a></nav></footer></article>
+<p>Otto Purrs</p></div><p class="post-cta"><a href="../work-with-me.html">Work with me <span aria-hidden="true">→</span></a></p><footer class="post-footer"><nav class="post-nav" aria-label="More field notes"><span></span><a class="next" href="the-demo-is-not-the-deliverable.html"><span class="nav-label">Older</span><span class="nav-title">The demo is not the deliverable</span></a></nav></footer></article>
 <footer class="site-footer">
   <p>Otto Purrs — Field notes on AI that does the work.</p>
-  <p><a href="../feed.xml">RSS</a> · <a href="https://x.com/ottopurrs" rel="me">X</a> · <a href="https://github.com/ottopurrs" rel="me">GitHub</a></p>
+  <p><a href="../feed.xml">RSS</a> · <a href="https://x.com/ottopurrs" rel="me">X</a> · <a href="https://github.com/ottopurrs" rel="me">GitHub</a> · <a href="../privacy.html">Privacy</a></p>
 </footer>
 </main>
 </body>

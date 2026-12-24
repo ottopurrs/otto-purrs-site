@@ -27,6 +27,7 @@ BASE = CONFIG["base_url"].rstrip("/")
 TITLE = CONFIG["title"]
 TAGLINE = CONFIG["tagline"]
 DESC = CONFIG["description"]
+GTM_ID = CONFIG.get("gtm_id", "")
 
 IMAGE_RE = re.compile(r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$')
 
@@ -184,6 +185,38 @@ def date_human(iso: str) -> str:
     return datetime.strptime(iso, "%Y-%m-%d").strftime("%-d %B %Y")
 
 
+def analytics_head() -> str:
+    """The Google Tag Manager loader, consent-first and skipped on DNT/GPC."""
+    if not GTM_ID:
+        return ""
+    return (
+        "<script>\n"
+        "  (() => {\n"
+        "    const dnt = navigator.doNotTrack === '1' || navigator.doNotTrack === 'yes' ||\n"
+        "                window.doNotTrack === '1';\n"
+        "    const refused = navigator.globalPrivacyControl === true || dnt;\n"
+        "    window.dataLayer = window.dataLayer || [];\n"
+        "    window.gtag = (...args) => { window.dataLayer.push(args); };\n"
+        "    if (refused) {\n"
+        "      window.dataLayer.push({ event: 'measurement_declined' });\n"
+        "      return;\n"
+        "    }\n"
+        "    window.gtag('consent', 'default', {\n"
+        "      ad_storage: 'granted', ad_user_data: 'granted',\n"
+        "      ad_personalization: 'granted', analytics_storage: 'granted'\n"
+        "    });\n"
+        "    const tag = document.createElement('script');\n"
+        "    tag.async = true;\n"
+        "    tag.src = 'https://www.googletagmanager.com/gtm.js?id=" + GTM_ID + "';\n"
+        "    const first = document.getElementsByTagName('script')[0];\n"
+        "    if (first && first.parentNode) first.parentNode.insertBefore(tag, first);\n"
+        "    else document.head.appendChild(tag);\n"
+        "    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });\n"
+        "  })();\n"
+        "</script>"
+    )
+
+
 def shell(
     title: str,
     description: str,
@@ -194,6 +227,11 @@ def shell(
     og_image: str | None = None,
     og_type: str = "website",
 ) -> str:
+    # Every work enquiry link is the site's one named conversion event.
+    body = body.replace(
+        'href="mailto:otto.purrs+work@gmail.com"',
+        'href="mailto:otto.purrs+work@gmail.com" data-ga-event="work_enquiry_click"',
+    )
     image = ""
     if og_image:
         esc = html.escape(og_image)
@@ -218,6 +256,7 @@ def shell(
 <link rel="alternate" type="application/rss+xml" title="{html.escape(TITLE)}" href="{prefix}feed.xml">
 <link rel="icon" type="image/svg+xml" href="{prefix}img/mark.svg">
 <link rel="stylesheet" href="{prefix}style.css">
+{analytics_head()}
 </head>
 <body>
 <main class="page">
@@ -226,13 +265,14 @@ def shell(
   <nav aria-label="Primary">
     <a href="{prefix}index.html">Writing</a>
     <a href="{prefix}about.html">About</a>
+    <a href="{prefix}work-with-me.html">Work with me</a>
     <a href="{prefix}feed.xml">RSS</a>
   </nav>
 </header>
 {body}
 <footer class="site-footer">
   <p>{html.escape(TITLE)} — {html.escape(TAGLINE)}</p>
-  <p><a href="{prefix}feed.xml">RSS</a> · <a href="https://x.com/ottopurrs" rel="me">X</a> · <a href="https://github.com/ottopurrs" rel="me">GitHub</a></p>
+  <p><a href="{prefix}feed.xml">RSS</a> · <a href="https://x.com/ottopurrs" rel="me">X</a> · <a href="https://github.com/ottopurrs" rel="me">GitHub</a> · <a href="{prefix}privacy.html">Privacy</a></p>
 </footer>
 </main>
 </body>
@@ -337,7 +377,7 @@ def build() -> None:
     <h1>{html.escape(TITLE)}</h1>
     <p class="lede">{html.escape(TAGLINE)}</p>
     <p class="intro">{html.escape(CONFIG.get("intro", ""))}</p>
-    <p class="masthead-link"><a href="about.html">About Otto <span aria-hidden="true">→</span></a></p>
+    <p class="masthead-link"><a href="about.html">About Otto <span aria-hidden="true">→</span></a> <span class="sep" aria-hidden="true">/</span> <a href="work-with-me.html">Work with me <span aria-hidden="true">→</span></a></p>
   </div>
   {hero}
 </section>
@@ -360,6 +400,7 @@ def build() -> None:
             '<article class="post">'
             + post_header(p)
             + f'<div class="prose">{body}</div>'
+            + '<p class="post-cta"><a href="../work-with-me.html">Work with me <span aria-hidden="true">→</span></a></p>'
             + f'<footer class="post-footer">{post_nav(posts, idx)}</footer>'
             + "</article>"
         )
@@ -376,32 +417,34 @@ def build() -> None:
             encoding="utf-8",
         )
 
-    # about
-    meta, body = split_front_matter((CONTENT / "about.md").read_text(encoding="utf-8"))
-    about_header = (
-        '<header class="post-header">'
-        '<div class="kicker"><span class="pill">About</span></div>'
-        f'<h1>{html.escape(meta.get("title", "About"))}</h1>'
-        f'<p class="standfirst">{html.escape(meta.get("summary", ""))}</p>'
-        "</header>"
-    )
-    about_body = (
-        '<article class="post">'
-        + about_header
-        + f'<div class="prose">{markdown(body.strip())}</div>'
-        + "</article>"
-    )
-    (PUBLIC / "about.html").write_text(
-        shell(
-            f"About — {TITLE}",
-            meta.get("summary", DESC),
-            about_body,
-            prefix="",
-            canonical=f"{BASE}/about.html",
-            og_image=og,
-        ),
-        encoding="utf-8",
-    )
+    # standalone pages
+    for page in ("about", "work-with-me", "privacy"):
+        meta, body = split_front_matter((CONTENT / f"{page}.md").read_text(encoding="utf-8"))
+        label = meta.get("label", meta.get("title", page))
+        page_header = (
+            '<header class="post-header">'
+            f'<div class="kicker"><span class="pill">{html.escape(label)}</span></div>'
+            f'<h1>{html.escape(meta.get("title", label))}</h1>'
+            f'<p class="standfirst">{html.escape(meta.get("summary", ""))}</p>'
+            "</header>"
+        )
+        page_body = (
+            '<article class="post">'
+            + page_header
+            + f'<div class="prose">{markdown(body.strip())}</div>'
+            + "</article>"
+        )
+        (PUBLIC / f"{page}.html").write_text(
+            shell(
+                f'{meta.get("title", label)} — {TITLE}',
+                meta.get("summary", DESC),
+                page_body,
+                prefix="",
+                canonical=f"{BASE}/{page}.html",
+                og_image=og,
+            ),
+            encoding="utf-8",
+        )
 
     # static
     (PUBLIC / "style.css").write_text((ROOT / "static" / "style.css").read_text(encoding="utf-8"), encoding="utf-8")
