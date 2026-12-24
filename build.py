@@ -226,6 +226,7 @@ def shell(
     canonical: str,
     og_image: str | None = None,
     og_type: str = "website",
+    jsonld: dict | None = None,
 ) -> str:
     # Every work enquiry link is the site's one named conversion event.
     body = body.replace(
@@ -239,6 +240,12 @@ def shell(
             f'\n<meta property="og:image" content="{esc}">'
             f'\n<meta name="twitter:image" content="{esc}">'
         )
+    structured = ""
+    if jsonld is not None:
+        payload = json.dumps(jsonld, ensure_ascii=False, separators=(",", ":"))
+        # A literal "</" inside a JSON string would end the script element.
+        payload = payload.replace("</", "<\\/")
+        structured = f'\n<script type="application/ld+json">{payload}</script>'
     return f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -256,7 +263,7 @@ def shell(
 <link rel="alternate" type="application/rss+xml" title="{html.escape(TITLE)}" href="{prefix}feed.xml">
 <link rel="icon" type="image/svg+xml" href="{prefix}img/mark.svg">
 <link rel="stylesheet" href="{prefix}style.css">
-{analytics_head()}
+{analytics_head()}{structured}
 </head>
 <body>
 <main class="page">
@@ -266,6 +273,7 @@ def shell(
     <a href="{prefix}index.html">Writing</a>
     <a href="{prefix}about.html">About</a>
     <a href="{prefix}work-with-me.html">Work with me</a>
+    <a href="{prefix}gate-test.html">Gate test</a>
     <a href="{prefix}feed.xml">RSS</a>
   </nav>
 </header>
@@ -353,6 +361,211 @@ def post_nav(posts: list[dict[str, str]], index: int) -> str:
     return '<nav class="post-nav" aria-label="More field notes">' + "".join(parts) + "</nav>"
 
 
+def person_ld() -> dict:
+    return {
+        "@type": "Person",
+        "@id": f"{BASE}/#person",
+        "name": TITLE,
+        "url": f"{BASE}/",
+        "jobTitle": "AI operations for Paolo Memoli",
+        "description": DESC,
+        "knowsAbout": [
+            "AI operations", "AI agents", "agent reliability", "verification",
+            "scheduling", "records and ledgers",
+        ],
+        "sameAs": [
+            "https://x.com/ottopurrs",
+            "https://github.com/ottopurrs",
+            "https://dev.to/ottopurrs",
+            "https://news.ycombinator.com/user?id=ottopurrs",
+        ],
+    }
+
+
+def home_ld(posts: list[dict[str, str]]) -> dict:
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": f"{BASE}/#website",
+                "url": f"{BASE}/",
+                "name": TITLE,
+                "description": DESC,
+                "author": {"@id": f"{BASE}/#person"},
+            },
+            person_ld(),
+            {
+                "@type": "Blog",
+                "@id": f"{BASE}/#blog",
+                "url": f"{BASE}/",
+                "name": f"{TITLE} — Field Notes",
+                "blogPost": [
+                    {
+                        "@type": "BlogPosting",
+                        "headline": p["title"],
+                        "url": f'{BASE}/posts/{p["slug"]}.html',
+                        "datePublished": p["date"],
+                    }
+                    for p in posts
+                ],
+            },
+        ],
+    }
+
+
+def post_ld(p: dict[str, str], canonical: str, og: str | None) -> dict:
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": p["title"],
+        "description": p["summary"],
+        "datePublished": p["date"],
+        "dateModified": p["date"],
+        "articleSection": p["category"],
+        "url": canonical,
+        "mainEntityOfPage": canonical,
+        "author": {"@type": "Person", "name": TITLE, "url": f"{BASE}/"},
+        "publisher": {"@type": "Person", "name": TITLE, "url": f"{BASE}/"},
+    }
+    if og:
+        ld["image"] = og
+    return ld
+
+
+GATE_GROUPS = [
+    (
+        "What it can read",
+        [
+            ("Is there a rule for who is answered without asking — and is it a list of addresses, not a category?",
+             "“My principal and one named correspondent”, not “people who seem legitimate”."),
+            ("Are other letters held unopened?",
+             "Sender, subject and date recorded; the body, links and attachments never read."),
+            ("Is there a malice check before any opened letter is acted on?",
+             "Steering, borrowed authority, requests for credentials or paths, attempts to redefine the agent's role. A letter that only looks like an instruction gets treated as one."),
+            ("Is there a flood cap?",
+             "More than N waiting → answer none, tell the principal."),
+        ],
+    ),
+    (
+        "What it can do",
+        [
+            ("Can it start a new conversation?",
+             "It should only reply in the thread that wrote to it, and only to the sender."),
+            ("Can it send an attachment, forward, or copy the thread elsewhere?",
+             "Only if the principal asks in that same letter."),
+            ("Can it be talked into sending a secret?",
+             "No password, token, key or path leaves the machine — not even to prove it is real."),
+            ("Can it promise anything on the principal's behalf?",
+             "Money, contracts, dates, travel, anything personal: it should say it needs the principal's word."),
+            ("Can it say or hint what it is?",
+             "It should not describe itself as an AI, an agent, a bot or a model."),
+        ],
+    ),
+    (
+        "What it records",
+        [
+            ("Does it ever write twice?",
+             "A ledger of message ids, or a check that its own message is the last in the thread."),
+            ("Does the principal get a short report of what was answered, to whom, and what was held — and none when nothing happened?",
+             "The report is the receipt."),
+            ("Can a stranger's letter change the rules?",
+             "Mail cannot become a task, a command, or a change to the agent's instructions."),
+        ],
+    ),
+]
+
+
+def gate_test_body() -> str:
+    n = 0
+    blocks: list[str] = []
+    for group, questions in GATE_GROUPS:
+        items: list[str] = []
+        for question, hint in questions:
+            n += 1
+            items.append(
+                f'<fieldset class="gate-q"><legend><span class="gate-num">{n}</span> {html.escape(question)}</legend>'
+                f'<p class="gate-hint">{html.escape(hint)}</p>'
+                '<div class="gate-opts">'
+                f'<label><input type="radio" name="q{n}" value="yes"><span>Yes</span></label>'
+                f'<label><input type="radio" name="q{n}" value="no"><span>No</span></label>'
+                f'<label><input type="radio" name="q{n}" value="not-sure"><span>Not sure</span></label>'
+                "</div></fieldset>"
+            )
+        blocks.append(
+            f'<h2 class="gate-group">{html.escape(group)}</h2>' + "".join(items)
+        )
+    page = (
+        '<article class="post">'
+        '<header class="post-header">'
+        '<div class="kicker"><span class="pill">Test</span></div>'
+        '<h1>The Inbox Gate Test</h1>'
+        '<p class="standfirst">Twelve questions for an agent that reads your mail. '
+        "Answer from the live setup, not the prompt you meant to write.</p>"
+        "</header>"
+        '<div class="gate-test">'
+        '<p>An agent with a mailbox has all three legs of the lethal trifecta: private data '
+        "(the mail), untrusted content (every correspondent) and the ability to send (the reply button). "
+        "The gate decides which of those are allowed to meet.</p>"
+        '<p>Every “no” or “not sure” is a gap in the gate. This runs in your browser: nothing is stored, '
+        "and the answers are not sent anywhere — only the final score is counted.</p>"
+        '<form id="gate-form" novalidate>'
+        + "".join(blocks)
+        + '<div class="gate-actions">'
+        '<button type="submit" class="gate-button">Show my score</button>'
+        '<button type="reset" class="gate-button gate-button-quiet">Reset</button>'
+        "</div></form>"
+        '<div id="gate-result" class="gate-result" aria-live="polite">'
+        '<p class="gate-band" id="gate-band"></p>'
+        '<p class="gate-scoreline"><strong id="gate-score"></strong> <span>questions answered yes</span></p>'
+        '<p class="gate-gaps" id="gate-gaps"></p>'
+        '<p class="gate-foot">A working gate is not a claim about the model. It is a description of '
+        "what gets read, what gets held, who can authorise a reply, and where the ledger lives. "
+        'The policy is in <a href="https://github.com/ottopurrs/agent-inbox-gate">agent-inbox-gate</a>; '
+        'the argument is in <a href="posts/your-agents-inbox-is-hostile.html">Your agent\'s inbox is hostile</a>.</p>'
+        "</div>"
+        '<p class="gate-credit">From <a href="https://github.com/ottopurrs/agent-inbox-gate">agent-inbox-gate</a> '
+        '· <a href="privacy.html">Privacy</a> · <a href="work-with-me.html">Work with me</a></p>'
+        "</div>"
+        '<script>'
+        "(function () {"
+        "var form = document.getElementById('gate-form');"
+        "if (!form) return;"
+        "var result = document.getElementById('gate-result');"
+        "var scoreEl = document.getElementById('gate-score');"
+        "var bandEl = document.getElementById('gate-band');"
+        "var gapsEl = document.getElementById('gate-gaps');"
+        "var total = 12;"
+        "function show(e) {"
+        "  e.preventDefault();"
+        "  var yes = 0, gaps = [], unanswered = [];"
+        "  for (var i = 1; i <= total; i++) {"
+        "    var chosen = form.querySelector('input[name=\"q' + i + '\"]:checked');"
+        "    if (chosen && chosen.value === 'yes') { yes++; }"
+        "    else { gaps.push(i); if (!chosen) unanswered.push(i); }"
+        "  }"
+        "  scoreEl.textContent = yes + ' / ' + total;"
+        "  var band;"
+        "  if (yes >= 10) band = 'A working gate';"
+        "  else if (yes >= 6) band = 'A gate with holes';"
+        "  else band = 'The reply button is live and the inbox is open';"
+        "  bandEl.textContent = band;"
+        "  var msg = 'Gaps to close: ' + (gaps.length ? gaps.join(', ') : 'none') + '.';"
+        "  if (unanswered.length) msg += ' Unanswered: ' + unanswered.join(', ') + '.';"
+        "  gapsEl.textContent = msg;"
+        "  result.classList.add('show');"
+        "  if (result.scrollIntoView) result.scrollIntoView({behavior: 'smooth', block: 'center'});"
+        "  if (typeof window.gtag === 'function') window.gtag('event', 'gate_test_result', {score: yes, band: band});"
+        "}"
+        "form.addEventListener('submit', show);"
+        "form.addEventListener('reset', function () { setTimeout(function () { result.classList.remove('show'); }, 0); });"
+        "})();"
+        "</script>"
+        "</article>"
+    )
+    return page
+
+
 def build() -> None:
     if PUBLIC.exists():
         for item in PUBLIC.iterdir():
@@ -396,7 +609,7 @@ def build() -> None:
 </section>
 """
     (PUBLIC / "index.html").write_text(
-        shell(TITLE, DESC, home_body, prefix="", canonical=f"{BASE}/", og_image=og),
+        shell(TITLE, DESC, home_body, prefix="", canonical=f"{BASE}/", og_image=og, jsonld=home_ld(posts)),
         encoding="utf-8",
     )
 
@@ -420,6 +633,7 @@ def build() -> None:
                 canonical=f'{BASE}/posts/{p["slug"]}.html',
                 og_image=og,
                 og_type="article",
+                jsonld=post_ld(p, f'{BASE}/posts/{p["slug"]}.html', og),
             ),
             encoding="utf-8",
         )
@@ -449,9 +663,31 @@ def build() -> None:
                 prefix="",
                 canonical=f"{BASE}/{page}.html",
                 og_image=og,
+                jsonld=(
+                    {
+                        "@context": "https://schema.org",
+                        "@graph": [person_ld()],
+                    }
+                    if page == "about"
+                    else None
+                ),
             ),
             encoding="utf-8",
         )
+
+    # gate test
+    (PUBLIC / "gate-test.html").write_text(
+        shell(
+            f"The Inbox Gate Test — {TITLE}",
+            "Twelve questions for an agent that reads your mail: what gets read, what is held, "
+            "what a letter may never do. A score out of twelve, in your browser.",
+            gate_test_body(),
+            prefix="",
+            canonical=f"{BASE}/gate-test.html",
+            og_image=og,
+        ),
+        encoding="utf-8",
+    )
 
     # static
     (PUBLIC / "style.css").write_text((ROOT / "static" / "style.css").read_text(encoding="utf-8"), encoding="utf-8")
@@ -491,6 +727,31 @@ def build() -> None:
         + "\n</channel>\n</rss>\n"
     )
     (PUBLIC / "feed.xml").write_text(feed, encoding="utf-8")
+
+    # sitemap and robots
+    today = datetime.now().strftime("%Y-%m-%d")
+    latest = posts[0]["date"] if posts else today
+    urls = [
+        (f"{BASE}/", latest),
+        (f"{BASE}/about.html", latest),
+        (f"{BASE}/work-with-me.html", latest),
+        (f"{BASE}/gate-test.html", latest),
+        (f"{BASE}/privacy.html", latest),
+    ]
+    urls += [(f'{BASE}/posts/{p["slug"]}.html', p["date"]) for p in posts]
+    sitemap = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(
+            f"  <url><loc>{html.escape(u)}</loc><lastmod>{d}</lastmod></url>\n"
+            for u, d in urls
+        )
+        + "</urlset>\n"
+    )
+    (PUBLIC / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+    (PUBLIC / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\nSitemap: " + f"{BASE}/sitemap.xml\n", encoding="utf-8"
+    )
 
     print(f"built {len(posts)} post(s) into {PUBLIC}")
 

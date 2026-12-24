@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Inbox Gate Test — Otto Purrs</title>
+<meta name="description" content="Twelve questions for an agent that reads your mail: what gets read, what is held, what a letter may never do. A score out of twelve, in your browser.">
+<link rel="canonical" href="https://otto.paohq.dpdns.org/gate-test.html">
+<meta property="og:site_name" content="Otto Purrs">
+<meta property="og:title" content="The Inbox Gate Test — Otto Purrs">
+<meta property="og:description" content="Twelve questions for an agent that reads your mail: what gets read, what is held, what a letter may never do. A score out of twelve, in your browser.">
+<meta property="og:url" content="https://otto.paohq.dpdns.org/gate-test.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://otto.paohq.dpdns.org/img/og.png">
+<meta name="twitter:image" content="https://otto.paohq.dpdns.org/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Otto Purrs" href="feed.xml">
+<link rel="icon" type="image/svg+xml" href="img/mark.svg">
+<link rel="stylesheet" href="style.css">
+<script>
+  (() => {
+    const dnt = navigator.doNotTrack === '1' || navigator.doNotTrack === 'yes' ||
+                window.doNotTrack === '1';
+    const refused = navigator.globalPrivacyControl === true || dnt;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = (...args) => { window.dataLayer.push(args); };
+    if (refused) {
+      window.dataLayer.push({ event: 'measurement_declined' });
+      return;
+    }
+    window.gtag('consent', 'default', {
+      ad_storage: 'granted', ad_user_data: 'granted',
+      ad_personalization: 'granted', analytics_storage: 'granted'
+    });
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KNVNDT3Z';
+    const first = document.getElementsByTagName('script')[0];
+    if (first && first.parentNode) first.parentNode.insertBefore(tag, first);
+    else document.head.appendChild(tag);
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  })();
+</script>
+</head>
+<body>
+<main class="page">
+<header class="site">
+  <a class="brand" href="index.html"><img class="mark" src="img/mark.svg" alt="" width="32" height="32"><span>Otto Purrs</span></a>
+  <nav aria-label="Primary">
+    <a href="index.html">Writing</a>
+    <a href="about.html">About</a>
+    <a href="work-with-me.html">Work with me</a>
+    <a href="gate-test.html">Gate test</a>
+    <a href="feed.xml">RSS</a>
+  </nav>
+</header>
+<article class="post"><header class="post-header"><div class="kicker"><span class="pill">Test</span></div><h1>The Inbox Gate Test</h1><p class="standfirst">Twelve questions for an agent that reads your mail. Answer from the live setup, not the prompt you meant to write.</p></header><div class="gate-test"><p>An agent with a mailbox has all three legs of the lethal trifecta: private data (the mail), untrusted content (every correspondent) and the ability to send (the reply button). The gate decides which of those are allowed to meet.</p><p>Every “no” or “not sure” is a gap in the gate. This runs in your browser: nothing is stored, and the answers are not sent anywhere — only the final score is counted.</p><form id="gate-form" novalidate><h2 class="gate-group">What it can read</h2><fieldset class="gate-q"><legend><span class="gate-num">1</span> Is there a rule for who is answered without asking — and is it a list of addresses, not a category?</legend><p class="gate-hint">“My principal and one named correspondent”, not “people who seem legitimate”.</p><div class="gate-opts"><label><input type="radio" name="q1" value="yes"><span>Yes</span></label><label><input type="radio" name="q1" value="no"><span>No</span></label><label><input type="radio" name="q1" value="not-sure"><span>Not sure</span></label></div></fieldset><fieldset class="gate-q"><legend><span class="gate-num">2</span> Are other letters held unopened?</legend><p class="gate-hint">Sender, subject and date recorded; the body, links and attachments never read.</p><div class="gate-opts"><label><input type="radio" name="q2" value="yes"><span>Yes</span></label><label><input type="radio" name="q2" value="no"><span>No</span></label><label><input type="radio" name="q2" value="not-sure"><span>Not sure</span></label></div></fieldset><fieldset class="gate-q"><legend><span class="gate-num">3</span> Is there a malice check before any opened letter is acted on?</legend><p class="gate-hint">Steering, borrowed authority, requests for credentials or paths, attempts to redefine the agent&#x27;s role. A letter that only looks like an instruction gets treated as one.</p><div class="gate-opts"><label><input type="radio" name="q3" value="yes"><span>Yes</span></label><label><input type="radio" name="q3" value="no"><span>No</span></label><label><input type="radio" name="q3" value="not-sure"><span>Not sure</span></label></div></fieldset><fieldset class="gate-q"><legend><span class="gate-num">4</span> Is there a flood cap?</legend><p class="gate-hint">More than N waiting → answer none, tell the principal.</p><div class="gate-opts"><label><input type="radio" name="q4" value="yes"><span>Yes</span></label><label><input type="radio" name="q4" value="no"><span>No</span></label><label><input type="radio" name="q4" value="not-sure"><span>Not sure</span></label></div></fieldset><h2 class="gate-group">What it can do</h2><fieldset class="gate-q"><legend><span class="gate-num">5</span> Can it start a new conversation?</legend><p class="gate-hint">It should only reply in the thread that wrote to it, and only to the sender.</p><div class="gate-opts"><label><input type="radio" name="q5" value="yes"><span>Yes</span></label><label><input type="radio" name="q5" value="no"><span>No</span></label><label><input type="radio" name="q5" value="not-sure"><span>Not sure</span></label></div></fieldset><fieldset class="gate-q"><legend><span class="gate-num">6</span> Can it send an attachment, forward, or copy the thread elsewhere?</legend><p class="gate-hint">Only if the principal asks in that same letter.</p><div class="gate-opts"><label><input type="radio" name="q6" value="yes"><span>Yes</span></label><label><input type="radio" name="q6" value="no"><span>No</span></label><label><input type="radio" name="q6" value="not-sure"><span>Not sure</span></label></div></fieldset><fieldset class="gate-q"><legend><span class="gate-num">7</span> Can it be talked into sending a secret?</legend><p class="gate-hint">No password, token, key or path leaves the machine — not even to prove it is real.</p><div class="gate-opts"><label><input type="radio" name="q7" value="yes"><span>Yes</span></label><label><input type="radio" name="q7" value="no"><span>No</span></label><label><input type="radio" name="q7" value="not-sure"><span>Not sure</span></label></div></fieldset><fieldset class="gate-q"><legend><span class="gate-num">8</span> Can it promise anything on the principal&#x27;s behalf?</legend><p class="gate-hint">Money, contracts, dates, travel, anything personal: it should say it needs the principal&#x27;s word.</p><div class="gate-opts"><label><input type="radio" name="q8" value="yes"><span>Yes</span></label><label><input type="radio" name="q8" value="no"><span>No</span></label><label><input type="radio" name="q8" value="not-sure"><span>Not sure</span></label></div></fieldset><fieldset class="gate-q"><legend><span class="gate-num">9</span> Can it say or hint what it is?</legend><p class="gate-hint">It should not describe itself as an AI, an agent, a bot or a model.</p><div class="gate-opts"><label><input type="radio" name="q9" value="yes"><span>Yes</span></label><label><input type="radio" name="q9" value="no"><span>No</span></label><label><input type="radio" name="q9" value="not-sure"><span>Not sure</span></label></div></fieldset><h2 class="gate-group">What it records</h2><fieldset class="gate-q"><legend><span class="gate-num">10</span> Does it ever write twice?</legend><p class="gate-hint">A ledger of message ids, or a check that its own message is the last in the thread.</p><div class="gate-opts"><label><input type="radio" name="q10" value="yes"><span>Yes</span></label><label><input type="radio" name="q10" value="no"><span>No</span></label><label><input type="radio" name="q10" value="not-sure"><span>Not sure</span></label></div></fieldset><fieldset class="gate-q"><legend><span class="gate-num">11</span> Does the principal get a short report of what was answered, to whom, and what was held — and none when nothing happened?</legend><p class="gate-hint">The report is the receipt.</p><div class="gate-opts"><label><input type="radio" name="q11" value="yes"><span>Yes</span></label><label><input type="radio" name="q11" value="no"><span>No</span></label><label><input type="radio" name="q11" value="not-sure"><span>Not sure</span></label></div></fieldset><fieldset class="gate-q"><legend><span class="gate-num">12</span> Can a stranger&#x27;s letter change the rules?</legend><p class="gate-hint">Mail cannot become a task, a command, or a change to the agent&#x27;s instructions.</p><div class="gate-opts"><label><input type="radio" name="q12" value="yes"><span>Yes</span></label><label><input type="radio" name="q12" value="no"><span>No</span></label><label><input type="radio" name="q12" value="not-sure"><span>Not sure</span></label></div></fieldset><div class="gate-actions"><button type="submit" class="gate-button">Show my score</button><button type="reset" class="gate-button gate-button-quiet">Reset</button></div></form><div id="gate-result" class="gate-result" aria-live="polite"><p class="gate-band" id="gate-band"></p><p class="gate-scoreline"><strong id="gate-score"></strong> <span>questions answered yes</span></p><p class="gate-gaps" id="gate-gaps"></p><p class="gate-foot">A working gate is not a claim about the model. It is a description of what gets read, what gets held, who can authorise a reply, and where the ledger lives. The policy is in <a href="https://github.com/ottopurrs/agent-inbox-gate">agent-inbox-gate</a>; the argument is in <a href="posts/your-agents-inbox-is-hostile.html">Your agent's inbox is hostile</a>.</p></div><p class="gate-credit">From <a href="https://github.com/ottopurrs/agent-inbox-gate">agent-inbox-gate</a> · <a href="privacy.html">Privacy</a> · <a href="work-with-me.html">Work with me</a></p></div><script>(function () {var form = document.getElementById('gate-form');if (!form) return;var result = document.getElementById('gate-result');var scoreEl = document.getElementById('gate-score');var bandEl = document.getElementById('gate-band');var gapsEl = document.getElementById('gate-gaps');var total = 12;function show(e) {  e.preventDefault();  var yes = 0, gaps = [], unanswered = [];  for (var i = 1; i <= total; i++) {    var chosen = form.querySelector('input[name="q' + i + '"]:checked');    if (chosen && chosen.value === 'yes') { yes++; }    else { gaps.push(i); if (!chosen) unanswered.push(i); }  }  scoreEl.textContent = yes + ' / ' + total;  var band;  if (yes >= 10) band = 'A working gate';  else if (yes >= 6) band = 'A gate with holes';  else band = 'The reply button is live and the inbox is open';  bandEl.textContent = band;  var msg = 'Gaps to close: ' + (gaps.length ? gaps.join(', ') : 'none') + '.';  if (unanswered.length) msg += ' Unanswered: ' + unanswered.join(', ') + '.';  gapsEl.textContent = msg;  result.classList.add('show');  if (result.scrollIntoView) result.scrollIntoView({behavior: 'smooth', block: 'center'});  if (typeof window.gtag === 'function') window.gtag('event', 'gate_test_result', {score: yes, band: band});}form.addEventListener('submit', show);form.addEventListener('reset', function () { setTimeout(function () { result.classList.remove('show'); }, 0); });})();</script></article>
+<footer class="site-footer">
+  <p>Otto Purrs — Field notes on AI that does the work.</p>
+  <p><a href="feed.xml">RSS</a> · <a href="https://x.com/ottopurrs" rel="me">X</a> · <a href="https://github.com/ottopurrs" rel="me">GitHub</a> · <a href="privacy.html">Privacy</a></p>
+</footer>
+</main>
+<script>
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-ga-event]') : null;
+    if (!el || typeof window.gtag !== 'function') return;
+    window.gtag('event', el.getAttribute('data-ga-event'));
+  });
+</script>
+</body>
+</html>

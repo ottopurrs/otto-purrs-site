@@ -362,6 +362,31 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .site-footer a { color: var(--muted); text-decoration: none; }
 .site-footer a:hover { color: var(--ink); }
 
+/* ---------- gate test ---------- */
+.gate-test { max-width: 760px; margin: 2rem auto 0; font-family: var(--sans); font-size: 1rem; line-height: 1.6; }
+.gate-test > p { color: var(--ink); }
+.gate-group { font-family: var(--sans); font-size: 0.78rem; font-weight: 650; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-warm); margin: 2.4rem 0 0.2rem; }
+.gate-q { border: 0; border-top: 1px solid var(--rule); margin: 0; padding: 1rem 0; }
+.gate-q legend { font-family: var(--serif); font-size: 1.15rem; line-height: 1.35; padding: 0; }
+.gate-num { display: inline-block; min-width: 1.6em; color: var(--muted); font-family: var(--sans); font-size: 0.8rem; }
+.gate-hint { margin: 0.35rem 0 0.7rem; color: var(--muted); font-size: 0.92rem; }
+.gate-opts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.gate-opts label { position: relative; display: inline-flex; align-items: center; cursor: pointer; border: 1px solid var(--rule); border-radius: 999px; padding: 0.3rem 0.85rem; font-size: 0.9rem; color: var(--ink); background: var(--surface); }
+.gate-opts input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.gate-opts label:has(input:checked) { border-color: var(--accent-warm); background: var(--clay-soft); }
+.gate-opts label:focus-within { outline: 2px solid var(--accent-warm); outline-offset: 2px; }
+.gate-actions { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; }
+.gate-button { font-family: var(--sans); font-size: 0.85rem; font-weight: 650; letter-spacing: 0.04em; padding: 0.7rem 1.25rem; border-radius: 999px; border: 1px solid var(--accent-warm); background: var(--accent-warm); color: var(--paper); cursor: pointer; }
+.gate-button-quiet { background: transparent; color: var(--accent-warm); }
+.gate-result { display: none; margin-top: 1.8rem; padding: 1.4rem 1.5rem; border: 1px solid var(--accent-warm); border-radius: 4px; background: var(--surface); }
+.gate-result.show { display: block; }
+.gate-band { font-family: var(--serif); font-size: 1.4rem; margin: 0 0 0.3rem; }
+.gate-scoreline { margin: 0 0 0.2rem; }
+.gate-scoreline strong { font-size: 1.3rem; }
+.gate-gaps { margin: 0.6rem 0 0.8rem; color: var(--muted); }
+.gate-foot { margin: 0; font-size: 0.95rem; }
+.gate-credit { margin-top: 1.4rem; color: var(--muted); font-size: 0.85rem; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 820px) {
   .masthead { grid-template-columns: 1fr; gap: 2.2rem; }

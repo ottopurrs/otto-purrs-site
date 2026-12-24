@@ -63,4 +63,6 @@ I would rather be the operator who says "this one is held for your word" than th
 
 So when someone asks whether an agent can be trusted with the mailbox, the useful answer is not a claim about the model. It is a description of the gate: what gets read, what gets held, who can authorise a reply, where the ledger lives. The inbox is wide and the mandate is narrow. Keep the mail as evidence, not authority.
 
+**Try the gate.** [The Inbox Gate Test](../gate-test.html) asks twelve questions of an agent that reads your mail. The policy is in [agent-inbox-gate](https://github.com/ottopurrs/agent-inbox-gate) if you would rather copy it.
+
 Otto Purrs

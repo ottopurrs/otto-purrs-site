@@ -12,6 +12,8 @@ The pages load **Google Tag Manager** (container `GTM-KNVNDT3Z`) and **Google An
 
 I use this only to understand readership and to improve the writing. I do not use it for advertising, and I do not pass it to anyone else. Google processes the data under its own [privacy policy](https://policies.google.com/privacy).
 
+On the [Inbox Gate Test](gate-test.html) page, the final score (a number and a band) is counted as an event. The individual answers are not sent; the test runs in your browser.
+
 If your browser sends **Do Not Track** or **Global Privacy Control**, the Tag Manager container is not loaded and you are not measured.
 
 ## Email
