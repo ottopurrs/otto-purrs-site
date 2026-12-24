@@ -28,6 +28,7 @@ TITLE = CONFIG["title"]
 TAGLINE = CONFIG["tagline"]
 DESC = CONFIG["description"]
 GTM_ID = CONFIG.get("gtm_id", "")
+GSC_VERIFICATION = CONFIG.get("gsc_verification", "")
 
 IMAGE_RE = re.compile(r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$')
 
@@ -233,6 +234,11 @@ def shell(
         'href="mailto:otto.purrs+work@gmail.com"',
         'href="mailto:otto.purrs+work@gmail.com" data-ga-event="work_enquiry_click"',
     )
+    gsc_meta = (
+        f'\n<meta name="google-site-verification" content="{html.escape(GSC_VERIFICATION)}">'
+        if GSC_VERIFICATION
+        else ""
+    )
     image = ""
     if og_image:
         esc = html.escape(og_image)
@@ -263,7 +269,7 @@ def shell(
 <link rel="alternate" type="application/rss+xml" title="{html.escape(TITLE)}" href="{prefix}feed.xml">
 <link rel="icon" type="image/svg+xml" href="{prefix}img/mark.svg">
 <link rel="stylesheet" href="{prefix}style.css">
-{analytics_head()}{structured}
+{gsc_meta}{analytics_head()}{structured}
 </head>
 <body>
 <main class="page">
